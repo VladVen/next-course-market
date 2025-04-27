@@ -1,0 +1,78 @@
+{
+  "common": {
+    "forgotPassword": "Forgot your password ?",
+    "signUp": "Sign up",
+    "signIn": "Sign in",
+    "noAccount": "Don't have an account ? ",
+    "hasAccount": "Already have the account ? ",
+    "login": "Login",
+    "reset": "Reset",
+    "submit": "Submit"
+  },
+  "form": {
+    "email": {
+      "label": "Email",
+      "placeholder": "Enter your email"
+    },
+    "firstName": {
+      "label": "First name",
+      "placeholder": "Enter your first name"
+    },
+    "lastName": {
+      "label": "Last name",
+      "placeholder": "Enter your last name"
+    },
+    "password": {
+      "label": "Password",
+      "placeholder": "Enter your password"
+    },
+    "newPassword": {
+      "placeholder": "Enter new password"
+    },
+    "confirmPassword": {
+      "placeholder": "Confirm your password"
+    },
+    "terms": {
+      "label": "Accept terms and conditions",
+      "description": "Review our Terms of Service and Privacy Policy."
+    }
+  },
+  "signIn": {
+    "title": "Login to your account",
+    "description": "Enter your email below to login to your account"
+  },
+  "signUp": {
+    "title": "Create new account",
+    "description": "Enter your credentials below to create new account",
+    "success": "Account is successfully created",
+    "return": "Return to sign in"
+  },
+  "resetPassword": {
+    "title": "Reset password to your account",
+    "description": "Enter your email below to reset password to your account",
+    "success": "Email with password recovery link was send to your email"
+  },
+  "setNewPassword": {
+    "title": "Set new password to your account",
+    "description": "Enter new password below and repeat it to confirm",
+    "success": "Password for your account successfully updated",
+    "return": "Return to sign in to enter your account"
+  },
+  "confirmAccount": {
+    "title": "Account successfully activated",
+    "description": "Now you can login into your account",
+    "return": "Return to sign in",
+    "error": "Oops, something went wrong"
+  },
+  "resendConfirmAccount": {
+    "title": "Confirmation link was send to your email",
+    "description": "If you don't receive confirmation link or it is outdated, please get a new one",
+    "submit": "Get new link"
+  },
+  "modal": {
+    "terms": {
+      "title": "Terms and Conditions",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque tincidunt diam a sem hendrerit varius. In lobortis vel nisl eu gravida. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Ut interdum tortor eget tellus commodo scelerisque. Etiam efficitur finibus tellus id venenatis. Aliquam erat volutpat. Praesent purus neque, euismod eget tempor vel, hendrerit eget ipsum. Sed eu cursus sapien. Morbi blandit metus vel massa semper, nec ullamcorper justo feugiat. Mauris orci orci, vulputate et augue id, porttitor vestibulum libero. Quisque accumsan faucibus neque, eu aliquam purus luctus sit amet. Duis tempus nulla nec posuere placerat. In euismod purus elit, vitae maximus diam lobortis ac. Vestibulum ut condimentum neque.\n\nMaecenas non leo leo. Suspendisse eget eleifend urna, id volutpat nunc. Vestibulum egestas sagittis fringilla. Proin urna ante, fringilla vitae libero ut, fringilla rutrum lectus. Suspendisse iaculis ligula at nisi auctor feugiat. Integer viverra ullamcorper faucibus. Phasellus laoreet leo ac blandit imperdiet.\n\nAliquam a tortor vitae eros finibus maximus. Etiam varius convallis metus eu sodales. Etiam auctor urna mattis, rutrum dui sit amet, tempus urna. Suspendisse aliquet turpis vitae finibus blandit. Proin vel arcu efficitur, sodales neque a, tempus sem. Sed tortor nulla, venenatis eget imperdiet et, vestibulum a nulla. Phasellus non magna a quam consequat tempus. Integer luctus gravida elit, nec condimentum risus iaculis id. In rhoncus neque quam, in consequat dolor gravida in. Nulla tincidunt eros vitae consectetur malesuada. Maecenas vehicula, risus eget porta consequat, erat ante laoreet arcu, a euismod lacus felis vel tortor. Phasellus rhoncus eros vitae metus commodo, a imperdiet erat tincidunt. Cras non lobortis metus, eget auctor leo. Ut non tincidunt lectus.\n\nFusce finibus nisl eget mauris laoreet semper. In at tortor aliquet, molestie felis sit amet, dapibus elit. Vivamus ac faucibus metus, eu lobortis ligula. Quisque efficitur eu mi ac efficitur. Cras facilisis est in lectus suscipit, feugiat hendrerit metus vulputate. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Nam eget tempus augue. Nulla facilisi. Nulla fermentum metus nec enim commodo, ac pretium libero pulvinar. Duis ac lacus sit amet sapien luctus aliquam ut ut quam. Sed quis viverra purus. Quisque erat mauris, mattis et condimentum vel, scelerisque et erat. Curabitur id sollicitudin sapien.\n\nDuis sed nulla molestie diam pretium efficitur a eu est. Vivamus hendrerit ex id sodales aliquet. Fusce eu fringilla ipsum. Maecenas vulputate purus sed neque posuere, et volutpat elit rutrum. Sed sapien orci, pulvinar dignissim euismod eu, dignissim et augue. Sed id luctus erat. Maecenas sapien mauris, aliquam id orci eget, imperdiet auctor leo.\n\nEtiam in velit orci. Sed rutrum hendrerit tellus eu eleifend. Interdum et malesuada fames ac ante ipsum primis in faucibus. Aliquam dictum dapibus justo, eget fermentum justo mollis laoreet. Aliquam erat volutpat. Mauris sodales lobortis ligula, vel porta massa fringilla non. Maecenas non sagittis dui. Donec lacus dolor, finibus in eleifend et, pellentesque dapibus velit. Donec interdum, mi non consequat hendrerit, sem urna aliquet ipsum, at porta neque ligula eget est. Nam pretium mollis lectus id fermentum.\n\nSuspendisse ut quam non sem porttitor blandit. Proin ligula ligula, dignissim eget ornare quis, pharetra quis diam. Donec ipsum metus, ultrices a neque at, faucibus semper sem. Vestibulum tristique eget justo eu scelerisque. Suspendisse euismod ex et enim feugiat, a vestibulum nibh ultrices. Quisque elementum arcu vel sem sollicitudin, vitae varius metus tristique. Sed suscipit neque a eros tempus ultricies. Nulla facilisis dignissim leo nec dictum. Praesent luctus ultricies turpis, ut semper eros sagittis ut. Suspendisse vel dolor sed mauris venenatis venenatis eu eget dolor. Donec interdum laoreet rhoncus. Aliquam egestas neque eros, id auctor turpis ornare vitae. Fusce elit lacus, viverra porttitor lectus ac, ultrices faucibus massa.\n\nDuis vestibulum, purus ac condimentum maximus, libero felis tempus risus, ut malesuada risus leo eget est. Sed eleifend risus in lacus porttitor hendrerit. Proin volutpat pretium diam sit amet facilisis. Quisque sapien magna, tincidunt eu interdum eu, consequat id libero. Fusce consequat tempus elit vel bibendum. Pellentesque et orci iaculis, pretium eros at, ultricies tellus. Donec dictum facilisis finibus. Maecenas porttitor varius enim. Quisque ultrices ac velit in commodo. Nullam eget porttitor lorem. Suspendisse scelerisque congue risus non mattis. Vestibulum fringilla ligula id posuere tempor. Maecenas id metus in turpis varius interdum vitae eget enim. Proin cursus sagittis augue sed bibendum.\n\nPellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Nunc pharetra elementum pellentesque. Curabitur fringilla dignissim porta. Maecenas lobortis lacus nec nibh tempus, vel iaculis orci sagittis. Vivamus ac venenatis neque. Curabitur sed libero ut turpis aliquet mattis id ut nulla. Nam sagittis turpis nibh, quis tempor leo tincidunt eu. Morbi luctus ipsum orci, vitae consequat elit tempus ut.\n\nPellentesque varius consequat mi at eleifend. Proin ut nunc elit. Mauris tristique mattis purus vitae dapibus. Morbi placerat urna nec sapien feugiat, eget dignissim turpis malesuada. Proin ultrices fringilla purus. Cras tincidunt risus elit, et tincidunt lorem condimentum ac. Ut sit amet ligula quis mauris tincidunt volutpat ut ut velit. Phasellus suscipit pellentesque sapien in aliquam. Vestibulum accumsan risus ut diam mollis, quis interdum mi posuere. Etiam suscipit elit dolor, vitae accumsan est convallis nec. Cras ultricies libero et massa luctus fermentum. Pellentesque efficitur lacus id nibh ultrices euismod. Morbi egestas massa eu quam blandit, id ornare ante viverra. Praesent blandit sem nec ex blandit vestibulum."
+    }
+  }
+}

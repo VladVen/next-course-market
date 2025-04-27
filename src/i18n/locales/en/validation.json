@@ -1,0 +1,17 @@
+{
+  "shortPassword": "Password must be at least 8 characters long",
+  "tooLong": "{{field}} must be less than 256 characters",
+  "passwordNotMatch": "Passwords don't match",
+  "passwordMatch": "New password can't match old",
+  "passwordScheme": "Password must contain at least 1 letter, 1 number and special character",
+  "email": "Enter valid email",
+  "minLength": "{{field}} length must be at least {{minLength}} characters",
+  "mustBePositive": "{{field}} must be a positive number",
+  "currency": "Please select a valid currency",
+  "required": "{{field}} is required",
+  "maxItems": "{{field}} must be less than {{maxItems}} items",
+  "maxValue": "{{field}} must be at most {{max}}",
+  "terms": "You have to agree with terms to complete registration",
+  "onlyLetters": "Only letters allowed",
+  "invalidInput": "Invalid input"
+}
