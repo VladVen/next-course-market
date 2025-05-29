@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 
 import ErrorMessage from '@/components/ErrorMessage';
@@ -14,7 +13,6 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Form, FormField } from '@/components/ui/form';
-import { Label } from '@/components/ui/label';
 
 import { cn } from '@/lib/utils';
 

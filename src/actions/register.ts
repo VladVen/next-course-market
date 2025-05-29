@@ -2,9 +2,9 @@
 import bcrypt from 'bcryptjs';
 
 import { connectDB } from '@/lib/mongodb';
-import User from '@/models/User';
+import User, { type UserDocument } from '@/models/User';
 
-export const register = async (values: any) => {
+export const register = async (values: UserDocument) => {
   const { email, password, name } = values;
 
   try {
@@ -15,13 +15,15 @@ export const register = async (values: any) => {
         error: 'Email already exists!',
       };
     }
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const hashedPassword = await bcrypt.hash(password as string, 10);
+
     const user = new User({
       name,
       email,
       password: hashedPassword,
     });
-    const savedUser = await user.save();
+
+    await user.save();
   } catch (e) {
     console.log(e);
   }

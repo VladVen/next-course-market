@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs';
 import credentials from 'next-auth/providers/credentials';
+import google from 'next-auth/providers/google';
 
 import { connectDB } from '@/lib/mongodb';
 import User from '@/models/User';
@@ -36,8 +37,40 @@ export const authOptions: NextAuthOptions = {
         return user;
       },
     }),
+    google({
+      clientId: process.env.GOOGLE_CLIENT_ID!,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+    }),
   ],
+  callbacks: {
+    async signIn({ user, account }) {
+      if (account?.provider === 'google') {
+        try {
+          await connectDB();
+          // Check if user already exists
+          const existingUser = await User.findOne({ email: user.email });
+
+          if (!existingUser) {
+            // Create new user if doesn't exist
+            await User.create({
+              email: user.email,
+              name: user.name,
+              image: user.image,
+            });
+          }
+          return true;
+        } catch (error) {
+          console.error('Error during Google sign in:', error);
+          return false;
+        }
+      }
+      return true;
+    },
+  },
   session: {
     strategy: 'jwt',
+  },
+  pages: {
+    signIn: '/login',
   },
 };

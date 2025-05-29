@@ -3,10 +3,16 @@ import mongoose, { Schema, model } from 'mongoose';
 export interface UserDocument {
   _id: string;
   email: string;
-  password: string;
+  password?: string;
   name: string;
-  phone: string;
-  image: string;
+  phone?: string;
+  image?: string;
+  salt?: string;
+  hash?: string;
+  profile?: {
+    firstName?: string;
+    lastName?: string;
+  };
   createdAt: Date;
   updatedAt: Date;
 }
@@ -24,11 +30,34 @@ const UserSchema = new Schema<UserDocument>(
     },
     password: {
       type: String,
-      required: true,
+      required: false,
     },
     name: {
       type: String,
       required: [true, 'Name is required'],
+    },
+    phone: {
+      type: String,
+      required: false,
+    },
+    image: {
+      type: String,
+      required: false,
+    },
+    salt: {
+      type: String,
+      required: false,
+    },
+    hash: {
+      type: String,
+      required: false,
+    },
+    profile: {
+      type: {
+        firstName: String,
+        lastName: String,
+      },
+      required: false,
     },
   },
   {
