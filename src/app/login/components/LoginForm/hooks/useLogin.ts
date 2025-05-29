@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'next/navigation';
+import { signIn } from 'next-auth/react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
 
 import {
@@ -15,10 +16,10 @@ const useLoginForm = () => {
   const form = useForm<FormSchemaType>({
     resolver: zodResolver(LoginFormInputSchema),
     values: {
-      login: '',
+      email: '',
       password: '',
     },
-    mode: 'onBlur',
+    mode: 'all',
     criteriaMode: 'firstError',
   });
 
@@ -32,28 +33,17 @@ const useLoginForm = () => {
   const handleLogin: SubmitHandler<FormSchemaType> = useCallback(
     async formData => {
       try {
-        const response = await fetch('/api/auth/login', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            email: formData.login,
-            password: formData.password,
-          }),
+        const res = await signIn('credentials', {
+          email: formData.email,
+          password: formData.password,
+          redirect: false,
         });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(data.message || 'Login failed');
+        if (res?.error) {
+          setError('root', { message: res.error as string });
         }
-
-        // Store user data in localStorage or context as needed
-        localStorage.setItem('user', JSON.stringify(data.data));
-
-        // Redirect to dashboard or home page
-        router.push('/');
+        if (res?.ok) {
+          return router.push('/');
+        }
       } catch (err) {
         console.error('Login error:', err);
         setError('root', {

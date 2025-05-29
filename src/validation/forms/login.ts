@@ -5,7 +5,7 @@ import { password } from '@/validation/common/password';
 
 export const LoginFormInputSchema = z
   .object({
-    login: email,
+    email: email,
     password,
   })
   .required();

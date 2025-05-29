@@ -4,21 +4,16 @@ import { PASSWORD_TEMPLATE } from '@/constants';
 import I18n from '@/i18n';
 import { email } from '@/validation/common/email';
 import { firstName } from '@/validation/common/firstName';
-import { lastName } from '@/validation/common/lastName';
 import { password } from '@/validation/common/password';
 
-export const SignUpFormInputSchema = z
+export const RegisterFormInputSchema = z
   .object({
-    firstName: firstName('login:form.firstName'),
-    lastName: lastName('login:form.lastName'),
+    fullName: firstName('login:form.firstName'),
     email,
     password: password.regex(new RegExp(PASSWORD_TEMPLATE), {
       message: I18n.t('validation:passwordScheme'),
     }),
     confirmPassword: password,
-    terms: z.literal<boolean>(true, {
-      errorMap: () => ({ message: I18n.t('validation:terms') }),
-    }),
   })
   .required()
   .superRefine((data, ctx) => {
@@ -31,4 +26,4 @@ export const SignUpFormInputSchema = z
     }
   });
 
-export type FormSchemaType = z.infer<typeof SignUpFormInputSchema>;
+export type FormSchemaType = z.infer<typeof RegisterFormInputSchema>;

@@ -5,7 +5,7 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // List of public paths that don't require authentication
-  const publicPaths = ['/login', '/register', '/api/auth'];
+  const publicPaths = ['/login', '/register', '/'];
 
   // Allow access to public paths
   if (publicPaths.some(path => pathname.startsWith(path))) {

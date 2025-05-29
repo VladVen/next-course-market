@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 
 import { I18nProvider } from '@/providers/i18n-provider';
+import { Provider } from '@/providers/provider';
 import './globals.css';
 
 const geistSans = Geist({
@@ -27,11 +28,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <I18nProvider>{children}</I18nProvider>
-      </body>
+      <Provider>
+        <body
+          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        >
+          <I18nProvider>{children}</I18nProvider>
+        </body>
+      </Provider>
     </html>
   );
 }

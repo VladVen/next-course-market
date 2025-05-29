@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 
-
 import ErrorMessage from '@/components/ErrorMessage';
 import FormInput from '@/components/FormFields/FormInput';
 import { Button } from '@/components/ui/button';
@@ -74,7 +73,7 @@ function LoginForm({ className, ...props }: React.ComponentProps<'div'>) {
                 <form className="grid gap-6" onSubmit={submitHandler}>
                   <FormField
                     control={control}
-                    name="login"
+                    name="email"
                     render={({ field }) => (
                       <FormInput
                         label={t('login:form.email.label')}
@@ -129,7 +128,7 @@ function LoginForm({ className, ...props }: React.ComponentProps<'div'>) {
               </Form>
               <div className="text-center text-sm">
                 Don&apos;t have an account?{' '}
-                <a href="#" className="underline underline-offset-4">
+                <a href="/register" className="underline underline-offset-4">
                   Sign up
                 </a>
               </div>
