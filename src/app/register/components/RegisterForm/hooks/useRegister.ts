@@ -40,10 +40,13 @@ const useRegister = () => {
           email: formData.email,
           password: formData.password,
         });
+
         if (res?.error) {
           setError('root', { message: res.error as string });
+          return;
         }
 
+        // Registration successful
         router.push('/login');
       } catch (err) {
         console.error('Login error:', err);

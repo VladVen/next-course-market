@@ -1,0 +1,6 @@
+export enum USER_TYPES {
+  USER = 'USER',
+  CREATOR = 'CREATOR',
+  MANAGER = 'MANAGER',
+  ADMIN = 'ADMIN',
+}

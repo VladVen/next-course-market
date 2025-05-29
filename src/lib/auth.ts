@@ -28,7 +28,7 @@ export const authOptions: NextAuthOptions = {
 
         const passwordMatch = await bcrypt.compare(
           credentials!.password,
-          user.password,
+          user._hash,
         );
 
         if (!passwordMatch) {
@@ -69,6 +69,8 @@ export const authOptions: NextAuthOptions = {
   },
   session: {
     strategy: 'jwt',
+    maxAge: 60 * 60,
+    updateAge: 15 * 60,
   },
   pages: {
     signIn: '/login',

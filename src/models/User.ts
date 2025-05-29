@@ -1,14 +1,18 @@
 import mongoose, { Schema, model } from 'mongoose';
 
+import { USER_TYPES } from '@/types';
+
 export interface UserDocument {
   _id: string;
+  uuid: string;
   email: string;
   password?: string;
   name: string;
   phone?: string;
+  role: USER_TYPES;
   image?: string;
-  salt?: string;
-  hash?: string;
+  _salt?: string;
+  _hash?: string;
   profile?: {
     firstName?: string;
     lastName?: string;
@@ -44,13 +48,24 @@ const UserSchema = new Schema<UserDocument>(
       type: String,
       required: false,
     },
-    salt: {
+    _salt: {
       type: String,
       required: false,
     },
-    hash: {
+    _hash: {
       type: String,
       required: false,
+    },
+    role: {
+      type: String,
+      enum: [
+        USER_TYPES.USER,
+        USER_TYPES.CREATOR,
+        USER_TYPES.MANAGER,
+        USER_TYPES.ADMIN,
+      ],
+      default: USER_TYPES.USER,
+      required: true,
     },
     profile: {
       type: {
