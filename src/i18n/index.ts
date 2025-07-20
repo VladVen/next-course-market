@@ -7,7 +7,14 @@ export const resources = {
   en,
 } as const;
 
-const NS = ['common', 'login', 'validation', 'errors'] as const;
+const NS = [
+  'common',
+  'login',
+  'validation',
+  'errors',
+  'header',
+  'courses',
+] as const;
 
 i18n.use(initReactI18next).init({
   resources,

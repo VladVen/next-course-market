@@ -9,5 +9,8 @@
   "delete": "Delete",
   "confirm": "Confirm",
   "agree": "Agree",
-  "backToHome": "Back to Home"
+  "backToHome": "Back to Home",
+  "light": "Light",
+  "dark": "Dark",
+  "system": "System"
 }

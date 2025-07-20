@@ -8,15 +8,11 @@ export interface UserDocument {
   email: string;
   password?: string;
   name: string;
-  phone?: string;
   role: USER_TYPES;
   image?: string;
   _salt?: string;
   _hash?: string;
-  profile?: {
-    firstName?: string;
-    lastName?: string;
-  };
+  library?: string[]; // Array of course IDs
   createdAt: Date;
   updatedAt: Date;
 }
@@ -40,10 +36,6 @@ const UserSchema = new Schema<UserDocument>(
       type: String,
       required: [true, 'Name is required'],
     },
-    phone: {
-      type: String,
-      required: false,
-    },
     image: {
       type: String,
       required: false,
@@ -58,20 +50,18 @@ const UserSchema = new Schema<UserDocument>(
     },
     role: {
       type: String,
-      enum: [
-        USER_TYPES.USER,
-        USER_TYPES.CREATOR,
-        USER_TYPES.MANAGER,
-        USER_TYPES.ADMIN,
-      ],
+      enum: [USER_TYPES.USER, USER_TYPES.ADMIN],
       default: USER_TYPES.USER,
       required: true,
     },
-    profile: {
-      type: {
-        firstName: String,
-        lastName: String,
-      },
+    library: {
+      type: [
+        {
+          type: Schema.Types.ObjectId,
+          ref: 'Course',
+        },
+      ],
+      default: [],
       required: false,
     },
   },

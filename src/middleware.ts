@@ -1,20 +1,46 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { getToken } from 'next-auth/jwt';
 
-export function middleware(request: NextRequest) {
-  const token = request.cookies.get('token')?.value;
+import { USER_TYPES } from '@/types';
+
+const PUBLIC_PATHS = ['/login', '/register'];
+const ADMIN_ONLY_PATHS = ['/courses/create', '/courses/edit'];
+const USER_ONLY_PATHS = ['/library', '/profile'];
+
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // List of public paths that don't require authentication
-  const publicPaths = ['/login', '/register', '/'];
+  const token = await getToken({ req: request });
 
-  // Allow access to public paths
-  if (publicPaths.some(path => pathname.startsWith(path))) {
-    return NextResponse.next();
+  // ✅ Redirect unauthenticated users
+  if (
+    !token &&
+    [...ADMIN_ONLY_PATHS, ...USER_ONLY_PATHS].some(path =>
+      pathname.startsWith(path),
+    )
+  ) {
+    return NextResponse.redirect(new URL('/login', request.url));
   }
 
-  // If there's no token and trying to access a protected route
-  if (!token) {
-    return NextResponse.redirect(new URL('/login', request.url));
+  // ✅ Redirect authenticated users
+  if (token && PUBLIC_PATHS.some(path => pathname.startsWith(path))) {
+    return NextResponse.redirect(new URL('/market', request.url));
+  }
+
+  const userRole = token?.role as string;
+
+  // ✅ Protect admin-only routes
+  if (ADMIN_ONLY_PATHS.some(path => pathname.startsWith(path))) {
+    if (userRole === USER_TYPES.USER) {
+      return NextResponse.redirect(new URL('/market', request.url));
+    }
+  }
+
+  // ✅ Protect user-only routes
+  if (USER_ONLY_PATHS.some(path => pathname.startsWith(path))) {
+    if (userRole === USER_TYPES.ADMIN) {
+      return NextResponse.redirect(new URL('/market', request.url));
+    }
   }
 
   return NextResponse.next();
@@ -22,12 +48,7 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     */
-    '/((?!_next/static|_next/image|favicon.ico).*)',
+    // Match all routes except _next/static and public files
+    '/((?!_next|favicon.ico|.*\\.(?:png|jpg|jpeg|svg|css|js)).*)',
   ],
 };

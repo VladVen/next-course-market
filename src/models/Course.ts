@@ -1,18 +1,12 @@
 import mongoose, { Schema, model } from 'mongoose';
 
-import type { VideoType } from '@/models/Video';
-
 export interface CourseDocument {
   _id: string;
   name: string;
   description?: string;
   previewImg?: string;
-  videos: VideoType[];
-  owner: {
-    _id: string;
-    name: string;
-    email: string;
-  };
+  materials?: string;
+  price: number;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -21,9 +15,13 @@ const CourseSchema = new Schema<CourseDocument>(
   {
     name: {
       type: String,
-      required: [true, 'Name is required'],
+      required: true,
     },
     description: {
+      type: String,
+      required: false,
+    },
+    materials: {
       type: String,
       required: false,
     },
@@ -31,16 +29,8 @@ const CourseSchema = new Schema<CourseDocument>(
       type: String,
       required: false,
     },
-    videos: [
-      {
-        type: Schema.Types.ObjectId,
-        ref: 'Video',
-        required: true,
-      },
-    ],
-    owner: {
-      type: Schema.Types.ObjectId,
-      ref: 'User',
+    price: {
+      type: Number,
       required: true,
     },
   },

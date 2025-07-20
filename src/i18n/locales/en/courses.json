@@ -1,0 +1,46 @@
+{
+  "submit": "Submit",
+  "buy": "Buy",
+  "delete": "Delete",
+  "check": "Check",
+  "create": {
+    "title": "Create Course",
+    "form": {
+      "name": {
+        "label": "Course Name",
+        "placeholder": "Enter Name"
+      },
+      "price": {
+        "label": "Course Price",
+        "placeholder": "Enter Price"
+      },
+      "description": {
+        "label": "Course description",
+        "placeholder": "Enter description"
+      },
+      "preview": {
+        "label": "Course preview",
+        "placeholder": "Upload preview"
+      },
+      "materials": {
+        "label": "Course materials",
+        "placeholder": "Write down materials"
+      }
+    }
+  },
+  "edit": {
+    "title": "Edit Course",
+    "preview": "Edit Preview",
+    "currentPreview": "Current Preview"
+  },
+  "view": {
+    "title": "Course",
+    "materials": "Materials:",
+    "description": "Description:"
+  },
+  "library": {
+    "title": "My Library",
+    "empty": "Your library is empty. Purchase courses to see them here.",
+    "loading": "Loading your courses..."
+  }
+}

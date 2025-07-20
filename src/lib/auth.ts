@@ -66,6 +66,19 @@ export const authOptions: NextAuthOptions = {
       }
       return true;
     },
+    async jwt({ token, user }) {
+      if (user) {
+        token.role = user.role;
+      }
+      return token;
+    },
+    async session({ session, token }) {
+      if (session.user) {
+        session.user.role = token.role;
+        session.user.id = token.sub; // sub is the user ID in the JWT token
+      }
+      return session;
+    },
   },
   session: {
     strategy: 'jwt',

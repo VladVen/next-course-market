@@ -14,7 +14,7 @@ export const register = async (values: Partial<UserDocument>) => {
     const userFound = await User.findOne({ email });
     if (userFound) {
       return {
-        error: 'Email already exists!',
+        error: 'error.user.already.exists',
       };
     }
 
@@ -35,13 +35,12 @@ export const register = async (values: Partial<UserDocument>) => {
 
     return {
       success: true,
-      message: 'User registered successfully',
       userId: user._id,
     };
-  } catch (e) {
-    console.log(e);
+  } catch {
     return {
-      error: 'Registration failed',
+      success: false,
+      error: 'error.registration.failed',
     };
   }
 };

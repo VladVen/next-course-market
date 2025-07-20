@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { type ChangeEvent } from 'react';
 
 import { Eye, EyeOff } from 'lucide-react';
 
@@ -16,16 +16,14 @@ import { cn } from '@/lib/utils';
 
 import type { ControllerRenderProps, FieldValues } from 'react-hook-form';
 
-type Props = ControllerRenderProps<FieldValues, string> & {
-  description?: string;
-  label?: string;
-  placeholder?: string;
-  type?: React.HTMLInputTypeAttribute;
-  disabled?: boolean;
-  id?: string;
-  wrapperClassName?: string;
-  className?: string;
-};
+type Props = ControllerRenderProps<FieldValues, string> &
+  React.ComponentProps<'input'> & {
+    description?: string;
+    label?: string;
+    isPassword?: boolean;
+    disableStep?: boolean;
+    wrapperClassName?: string;
+  };
 
 const FormInput = (props: Props) => {
   const {
@@ -34,13 +32,29 @@ const FormInput = (props: Props) => {
     wrapperClassName,
     type = 'text',
     className,
+    value,
+    onChange,
+    isPassword,
     ...field
   } = props;
 
   const [showPassword, setShowPassword] = React.useState(false);
-  const isPassword = type === 'password';
 
   const togglePasswordVisibility = () => setShowPassword(prev => !prev);
+
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const {
+      target: { value: newValue },
+    } = e;
+
+    if (type === 'number') {
+      onChange(newValue ? Number(newValue) : null);
+    } else if (type === 'file') {
+      onChange(e.target.files && e.target.files[0]);
+    } else {
+      onChange(newValue);
+    }
+  };
 
   return (
     <FormItem className={wrapperClassName}>
@@ -48,11 +62,22 @@ const FormInput = (props: Props) => {
 
       <FormControl>
         <div className="relative">
-          <Input
-            {...field}
-            type={isPassword && !showPassword ? 'password' : 'text'}
-            className={cn(isPassword && 'pr-10', className)}
-          />
+          {type !== 'file' ? (
+            <Input
+              {...field}
+              type={isPassword && !showPassword ? 'password' : type}
+              onChange={handleChange}
+              value={value}
+              className={cn(isPassword && 'pr-10', className)}
+            />
+          ) : (
+            <Input
+              {...field}
+              type="file"
+              onChange={handleChange}
+              className={className}
+            />
+          )}
           {isPassword && (
             <Button
               type="button"
