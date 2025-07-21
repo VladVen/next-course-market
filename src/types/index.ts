@@ -29,3 +29,19 @@ export type CreateCourseType = {
   previewImg: string;
   materials: string;
 };
+
+export type MyAccountType = {
+  _id: string;
+  email: string;
+  name: string;
+};
+
+export type UpdateMyAccountType = {
+  email?: string;
+  name?: string;
+};
+
+export type ChangePasswordType = {
+  currentPassword: string;
+  newPassword: string;
+};

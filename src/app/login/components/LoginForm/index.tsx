@@ -85,12 +85,12 @@ function LoginForm() {
                   <div className="flex items-center">
                     <Label htmlFor="password">{t('form.password.label')}</Label>
 
-                    <Link
-                      href="/"
-                      className="ml-auto text-sm underline-offset-4 hover:underline"
-                    >
-                      {t('common.forgotPassword')}
-                    </Link>
+                    {/*<Link*/}
+                    {/*  href="/"*/}
+                    {/*  className="ml-auto text-sm underline-offset-4 hover:underline"*/}
+                    {/*>*/}
+                    {/*  {t('common.forgotPassword')}*/}
+                    {/*</Link>*/}
                   </div>
 
                   <FormField
@@ -101,6 +101,7 @@ function LoginForm() {
                         {...field}
                         type="password"
                         id="password"
+                        isPassword
                         placeholder={t('form.password.placeholder')}
                         disabled={isFieldDisabled}
                       />

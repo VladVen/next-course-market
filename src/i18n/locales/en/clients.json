@@ -1,0 +1,34 @@
+{
+  "clients": "Clients",
+  "profileInfo": "Profile Information",
+  "profile": "Profile",
+  "myProfile": "My Profile",
+  "securitySettings": "Security Settings",
+  "form": {
+    "email": {
+      "label": "Email",
+      "placeholder": "Email"
+    },
+    "name": {
+      "label": "Name",
+      "placeholder": "Enter Name"
+    },
+    "currentPassword": {
+      "label": "Current password",
+      "placeholder": "Enter current password"
+    },
+    "newPassword": {
+      "label": "New password",
+      "placeholder": "Create new password"
+    }
+  },
+  "notifications": {
+    "clientUpdate": {
+      "success": "Client successfully updated"
+    },
+    "passwordUpdate": {
+      "success": "Password successfully updated"
+    },
+    "error": "Oops, something went wrong, try again later"
+  }
+}

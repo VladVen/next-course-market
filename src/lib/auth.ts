@@ -23,7 +23,7 @@ export const authOptions: NextAuthOptions = {
         }).select('+password');
 
         if (!user) {
-          throw new Error('Wrong Email');
+          throw new Error('error.incorrect.credentials');
         }
 
         const passwordMatch = await bcrypt.compare(
@@ -32,7 +32,7 @@ export const authOptions: NextAuthOptions = {
         );
 
         if (!passwordMatch) {
-          throw new Error('Wrong Password');
+          throw new Error('error.incorrect.credentials');
         }
         return user;
       },

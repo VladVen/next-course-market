@@ -1,6 +1,7 @@
 {
   "error": "Error",
   "error.unknown": "Oops, something went wrong",
+  "error.incorrect.credentials": "Email or password is invalid",
   "error.server.failure": "Oops, something went wrong",
   "error.user.already.exists": "User already exist",
   "error.registration.failed": "Registration failed, try again later",
@@ -8,5 +9,6 @@
   "error.course.not.found": "This course doesn't exist",
   "error.permission.not.found": "Only admin can use this functionality",
   "error.unauthorized": "User is unauthorized",
-  "error.price.not.positive": "Price cannot be negative"
+  "error.price.not.positive": "Price cannot be negative",
+  "error.validation.password.nonEquals": "Current password is incorrect"
 }

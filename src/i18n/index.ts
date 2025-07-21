@@ -14,6 +14,7 @@ const NS = [
   'errors',
   'header',
   'courses',
+  'clients',
 ] as const;
 
 i18n.use(initReactI18next).init({

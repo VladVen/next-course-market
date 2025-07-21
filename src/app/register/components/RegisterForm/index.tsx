@@ -101,6 +101,7 @@ function RegisterForm() {
                         {...field}
                         type="password"
                         id="password"
+                        isPassword
                         label={t('form.password.label')}
                         placeholder={t('form.password.placeholder')}
                         disabled={isFieldDisabled}
@@ -115,6 +116,7 @@ function RegisterForm() {
                       <FormInput
                         {...field}
                         type="password"
+                        isPassword
                         id="confirmPassword"
                         placeholder={t('form.confirmPassword.placeholder')}
                         disabled={isFieldDisabled}

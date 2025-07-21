@@ -6,3 +6,7 @@ export enum COURSES_QUERY_KEYS {
 export enum LIBRARY_QUERY_KEYS {
   LIBRARY_LIST = 'library.list',
 }
+
+export enum USERS_QUERY_KEYS {
+  USER_MY_PROFILE = 'users.myProfile',
+}

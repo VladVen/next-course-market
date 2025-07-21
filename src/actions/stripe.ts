@@ -1,8 +1,12 @@
-import { stripePromise } from '@/lib/stripe';
+import { loadStripe } from '@stripe/stripe-js';
 
 import apiClient from './apiClient';
 
 import type Stripe from 'stripe';
+
+export const stripePromise = loadStripe(
+  process.env.PUBLIC_STRIPE_PUBLISHABLE_KEY as string,
+);
 
 const stripeService = {
   createCheckOut: async (courseId: string): Promise<void> => {
